@@ -6,8 +6,8 @@
 window.ASTRA_SITE_CONFIG = Object.freeze({
   APP_NAME: 'ASTRA',
   PACKAGE_NAME: 'com.astra.app',
-  SUPPORT_EMAIL: 'YOUR_SUPPORT_EMAIL@gmail.com',
+  SUPPORT_EMAIL: 'mynotes.office@gmail.com',
   PLAY_STORE_URL: '',
-  SITE_URL: 'https://astra-fit.vercel.app',
+  SITE_URL: 'https://astra-web-mu-three.vercel.app',
   EFFECTIVE_DATE: 'December 18, 2026',
 });

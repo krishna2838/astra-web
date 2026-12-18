@@ -8,9 +8,9 @@ Edit **`js/site-config.js`** once to update every page (`/`, `/privacy`, `/delet
 
 - `APP_NAME` (`"ASTRA"`)
 - `PACKAGE_NAME` (`"com.astra.app"`)
-- `SUPPORT_EMAIL` (`"YOUR_SUPPORT_EMAIL@gmail.com"`)
+- `SUPPORT_EMAIL` (`"mynotes.office@gmail.com"`)
 - `PLAY_STORE_URL` (`""` while in Closed Testing; setting a Play URL automatically converts all Play/Beta buttons into direct Play Store links)
-- `SITE_URL` (`"https://astra-fit.vercel.app"`)
+- `SITE_URL` (`"https://astra-web-mu-three.vercel.app"`)
 - `EFFECTIVE_DATE` (`"December 18, 2026"`)
 
 ## Local Preview
