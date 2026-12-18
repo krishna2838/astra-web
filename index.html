@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASTRA — Offline-First Performance OS for Android</title>
+  <meta name="description" content="Workouts, nutrition, auto-sleep, daily planning, and AI coaching — unified in one private, zero-ad Android app (com.astra.app).">
+  <meta name="theme-color" content="#0A0A0B">
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('astra-theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ASTRA — Offline-First Performance OS for Android">
+  <meta property="og:description" content="Workouts, nutrition, auto-sleep, daily planning, and AI coaching — unified in one private, zero-ad Android app.">
+  <meta property="og:url" content="https://astra-fit.vercel.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ASTRA — Offline-First Performance OS for Android">
+  <meta name="twitter:description" content="Workouts, nutrition, auto-sleep, daily planning, and AI coaching — unified in one private, zero-ad Android app.">
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" data-site-header>
+    <div class="container header-inner">
+      <a class="brand-link" href="/" aria-label="ASTRA Home">
+        <svg class="brand-mark" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+          <path d="M120.0,31.4 L202.3,161.3 L150.0,142.6 L120.0,92.6 L90.0,142.6 L37.7,161.3 Z" fill="currentColor"/>
+          <path d="M120.0,120.4 L132.0,151.4 L166.5,164.4 L132.0,177.4 L120.0,208.6 L108.0,177.4 L73.5,164.4 L108.0,151.4 Z" fill="currentColor"/>
+        </svg>
+        <svg class="brand-wordmark-svg" viewBox="0 0 525 100" fill="none" role="img" aria-label="ASTRA">
+          <path d="M59.5,0.5 L118.5,98.8 L82.0,98.8 L59.5,60.0 L37.5,98.8 L0.5,98.8 Z" fill="currentColor"/>
+          <path d="M196.7,12.1 L187.0,36.8 C175.0,30.2 163.0,27.7 154.0,27.7 C147.8,27.7 146.5,29.5 146.5,31.8 C146.5,34.4 149.2,35.6 160.5,37.8 C181.5,41.8 204.0,47.5 204.0,68.8 C204.0,88.0 187.5,99.5 159.5,99.5 C142.0,99.5 126.5,94.8 112.5,86.8 L126.8,64.2 C138.8,71.2 149.5,75.4 160.5,75.4 C168.5,75.4 171.8,73.5 171.8,70.5 C171.8,67.8 168.5,66.2 155.5,63.8 C134.5,59.8 114.4,52.8 114.4,32.5 C114.4,13.5 132.5,3.0 160.0,3.0 C175.5,3.0 188.5,6.8 196.7,12.1 Z" fill="currentColor"/>
+          <path d="M206.6,4.8 L301.2,4.8 L301.2,30.7 L270.1,30.7 L270.1,98.8 L237.8,98.8 L237.8,30.7 L206.6,30.7 Z" fill="currentColor"/>
+          <path fill-rule="evenodd" d="M310.6,4.8 L372.5,4.8 C394.5,4.8 405.8,16.8 405.8,35.5 C405.8,50.8 397.8,62.0 383.2,66.5 L406.0,98.8 L369.2,98.8 L349.6,70.5 L342.2,70.5 L342.2,98.8 L310.6,98.8 Z M342.2,30.7 L342.2,46.3 L367.0,46.3 C371.8,46.3 374.4,43.0 374.4,38.5 C374.4,34.0 371.8,30.7 367.0,30.7 Z" fill="currentColor"/>
+          <path d="M465.8,0.5 L524.5,98.8 L488.0,98.8 L465.8,60.0 L443.5,98.8 L406.8,98.8 Z" fill="currentColor"/>
+        </svg>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary">
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="/privacy">Privacy</a>
+        <a class="nav-link" href="/delete-account">Delete Account</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          class="theme-toggle"
+          type="button"
+          data-theme-toggle
+          aria-label="Switch to Editorial Light theme"
+          aria-pressed="false"
+        >
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-toggle-text" data-theme-label>Light</span>
+        </button>
+
+        <a
+          class="btn btn--primary btn--sm"
+          href="#play-status"
+          data-play-cta
+          title="Coming Soon on Google Play"
+        >
+          <span class="play-badge-dot" aria-hidden="true"></span>
+          <span data-play-label>Get on Google Play</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-navigation"
+          data-nav-toggle
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-navigation" class="nav-mobile" aria-label="Mobile" data-nav-drawer hidden>
+      <ul class="nav-mobile-list">
+        <li><a href="#the-shift">The Shift</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/delete-account">Delete Account</a></li>
+        <li><a href="/terms">Terms</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Full-Bleed Editorial Photography Hero -->
+    <section class="hero-editorial" aria-labelledby="hero-heading">
+      <div class="hero-photo-layer" aria-hidden="true">
+        <img
+          class="hero-photo"
+          src="/assets/photos/hero-gym.jpg"
+          alt="Low-key monochrome strength athlete gripping pull-up bar in dark gym"
+          data-fallback-hide
+        >
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="film-grain" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div>
+          <p class="hero-eyebrow">
+            <span class="hero-eyebrow-pulse" aria-hidden="true"></span>
+            ANDROID · OFFLINE-FIRST PERFORMANCE OS
+          </p>
+
+          <h1 id="hero-heading" class="hero-title">
+            <span class="hero-title-kicker">WELCOME TO THE</span>
+            <span class="hero-title-main">ULTIMATE SHIFT</span>
+          </h1>
+
+          <p class="hero-subcopy">
+            Workouts, nutrition, auto-sleep, daily planning, and AI coaching — unified in one private, zero-ad Android app
+          </p>
+
+          <div class="hero-actions" id="play-status">
+            <a
+              class="btn btn--hero-white"
+              href="#play-status"
+              data-play-cta
+            >
+              <span class="play-badge-dot" aria-hidden="true"></span>
+              <span>Coming Soon on Google Play</span>
+            </a>
+
+            <a class="btn btn--hero-glass" href="#features">Explore the App</a>
+          </div>
+
+          <p class="hero-status-note" data-play-status aria-live="polite">
+            Package <code data-package-name>com.astra.app</code> ·
+            <a href="#play-status" data-beta-cta>Join Closed Beta</a>
+          </p>
+        </div>
+
+        <!-- Signature Contrast Matte-Black System Card -->
+        <aside class="hero-telemetry-card" aria-label="ASTRA system architecture summary">
+          <div class="telemetry-head">
+            <span class="telemetry-brand">
+              <svg width="20" height="20" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+                <path d="M120.0,31.4 L202.3,161.3 L150.0,142.6 L120.0,92.6 L90.0,142.6 L37.7,161.3 Z" fill="currentColor"/>
+                <path d="M120.0,120.4 L132.0,151.4 L166.5,164.4 L132.0,177.4 L120.0,208.6 L108.0,177.4 L73.5,164.4 L108.0,151.4 Z" fill="currentColor"/>
+              </svg>
+              <svg style="height: 12px; width: auto; aspect-ratio: 525 / 100;" viewBox="0 0 525 100" fill="none" aria-hidden="true">
+                <path d="M59.5,0.5 L118.5,98.8 L82.0,98.8 L59.5,60.0 L37.5,98.8 L0.5,98.8 Z" fill="currentColor"/>
+                <path d="M196.7,12.1 L187.0,36.8 C175.0,30.2 163.0,27.7 154.0,27.7 C147.8,27.7 146.5,29.5 146.5,31.8 C146.5,34.4 149.2,35.6 160.5,37.8 C181.5,41.8 204.0,47.5 204.0,68.8 C204.0,88.0 187.5,99.5 159.5,99.5 C142.0,99.5 126.5,94.8 112.5,86.8 L126.8,64.2 C138.8,71.2 149.5,75.4 160.5,75.4 C168.5,75.4 171.8,73.5 171.8,70.5 C171.8,67.8 168.5,66.2 155.5,63.8 C134.5,59.8 114.4,52.8 114.4,32.5 C114.4,13.5 132.5,3.0 160.0,3.0 C175.5,3.0 188.5,6.8 196.7,12.1 Z" fill="currentColor"/>
+                <path d="M206.6,4.8 L301.2,4.8 L301.2,30.7 L270.1,30.7 L270.1,98.8 L237.8,98.8 L237.8,30.7 L206.6,30.7 Z" fill="currentColor"/>
+                <path fill-rule="evenodd" d="M310.6,4.8 L372.5,4.8 C394.5,4.8 405.8,16.8 405.8,35.5 C405.8,50.8 397.8,62.0 383.2,66.5 L406.0,98.8 L369.2,98.8 L349.6,70.5 L342.2,70.5 L342.2,98.8 L310.6,98.8 Z M342.2,30.7 L342.2,46.3 L367.0,46.3 C371.8,46.3 374.4,43.0 374.4,38.5 C374.4,34.0 371.8,30.7 367.0,30.7 Z" fill="currentColor"/>
+                <path d="M465.8,0.5 L524.5,98.8 L488.0,98.8 L465.8,60.0 L443.5,98.8 L406.8,98.8 Z" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="telemetry-badge">LOCAL-FIRST</span>
+          </div>
+          <div class="telemetry-specs">
+            <div class="telemetry-item">
+              <span class="telemetry-label">Exercise DB</span>
+              <span class="telemetry-value">800+</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">Home Widgets</span>
+              <span class="telemetry-value">4 NATIVE</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">Key Vault</span>
+              <span class="telemetry-value">AES-256</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">Ad Trackers</span>
+              <span class="telemetry-value">0 SDKS</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. Kinetic Ticker Strip -->
+    <div class="ticker-band" aria-label="ASTRA system capabilities">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span class="ticker-item">OFFLINE-FIRST</span><span class="ticker-sep" aria-hidden="true"></span>
+          <span class="ticker-item">ZERO ADS</span><span class="ticker-sep" aria-hidden="true"></span>
+          <span class="ticker-item">800+ EXERCISES</span><span class="ticker-sep" aria-hidden="true"></span>
+          <span class="ticker-item">LIVE PR ENGINE</span><span class="ticker-sep" aria-hidden="true"></span>
+          <span class="ticker-item">AUTO-SLEEP</span><span class="ticker-sep" aria-hidden="true"></span>
+          <span class="ticker-item">ASTRA AI</span><span class="ticker-sep" aria-hidden="true"></span>
+          <span class="ticker-item">ENCRYPTED SYNC</span><span class="ticker-sep" aria-hidden="true"></span>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <span class="ticker-item">OFFLINE-FIRST</span><span class="ticker-sep"></span>
+          <span class="ticker-item">ZERO ADS</span><span class="ticker-sep"></span>
+          <span class="ticker-item">800+ EXERCISES</span><span class="ticker-sep"></span>
+          <span class="ticker-item">LIVE PR ENGINE</span><span class="ticker-sep"></span>
+          <span class="ticker-item">AUTO-SLEEP</span><span class="ticker-sep"></span>
+          <span class="ticker-item">ASTRA AI</span><span class="ticker-sep"></span>
+          <span class="ticker-item">ENCRYPTED SYNC</span><span class="ticker-sep"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 3-Pillar Athletic Editorial Triptych ("THE SHIFT") -->
+    <section id="the-shift" class="section" aria-labelledby="shift-heading">
+      <div class="container">
+        <div class="section-header-row" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>THE SHIFT · THREE DISCIPLINES</p>
+            <h2 id="shift-heading" class="section-title">BUILT FOR DAILY DISCIPLINE</h2>
+          </div>
+          <p class="section-lead" style="margin-top: 0;">
+            Every session, meal, recovery window, and focus block compounds inside one unified performance system
+          </p>
+        </div>
+
+        <div class="triptych-grid" data-reveal>
+          <article class="triptych-shell" data-triptych-card tabindex="0">
+            <div class="triptych-card">
+              <img
+                class="triptych-photo"
+                src="/assets/photos/shift-01-strength.jpg"
+                alt="Strength athlete setting grip on barbell for deadlift"
+                loading="lazy"
+                data-fallback-hide
+              >
+              <div class="triptych-scrim" aria-hidden="true"></div>
+              <div class="triptych-top">
+                <span class="triptych-index">01</span>
+                <span class="triptych-tag">STRENGTH</span>
+              </div>
+              <div class="triptych-bottom">
+                <span class="triptych-kicker">WELCOME TO THE</span>
+                <h3 class="triptych-title">ULTIMATE SHIFT</h3>
+                <p class="triptych-quote">Comfort won't build who you're meant to be</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="triptych-shell" data-triptych-card tabindex="0">
+            <div class="triptych-card">
+              <img
+                class="triptych-photo"
+                src="/assets/photos/shift-02-grit.jpg"
+                alt="Athlete pressing barbell overhead inside dark training rig"
+                loading="lazy"
+                data-fallback-hide
+              >
+              <div class="triptych-scrim" aria-hidden="true"></div>
+              <div class="triptych-top">
+                <span class="triptych-index">02</span>
+                <span class="triptych-tag">CONDITIONING</span>
+              </div>
+              <div class="triptych-bottom">
+                <span class="triptych-kicker">EXECUTION</span>
+                <h3 class="triptych-title">DO IT ANYWAY</h3>
+                <p class="triptych-quote">Zero excuses, zero waiting — outwork yesterday</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="triptych-shell" data-triptych-card tabindex="0">
+            <div class="triptych-card">
+              <img
+                class="triptych-photo"
+                src="/assets/photos/shift-03-runner.jpg"
+                alt="Endurance runners sprinting outdoors at dawn silhouette"
+                loading="lazy"
+                data-fallback-hide
+              >
+              <div class="triptych-scrim" aria-hidden="true"></div>
+              <div class="triptych-top">
+                <span class="triptych-index">03</span>
+                <span class="triptych-tag">ENDURANCE</span>
+              </div>
+              <div class="triptych-bottom">
+                <span class="triptych-kicker">BECOME YOUR</span>
+                <h3 class="triptych-title">BEST VERSION</h3>
+                <p class="triptych-quote">Every rep compounds — sync your progress everywhere</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive 5-Module App Showcase (#features) -->
+    <section id="features" class="section" aria-labelledby="features-heading">
+      <div class="container" data-exp-showcase>
+        <div class="section-header" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>INTERACTIVE APP SHOWCASE</p>
+          <h2 id="features-heading" class="section-title">FIVE INTEGRATED MODULES</h2>
+          <p class="section-lead">
+            Inspect how ASTRA connects training, fuel, sleep recovery, planning, and AI coaching in one offline-first Android workspace
+          </p>
+        </div>
+
+        <div class="exp-tabs" role="tablist" aria-label="ASTRA Modules" data-reveal>
+          <button class="exp-tab" type="button" role="tab" aria-selected="true" data-exp-tab="workouts">Workouts &amp; PRs</button>
+          <button class="exp-tab" type="button" role="tab" aria-selected="false" data-exp-tab="nutrition">Nutrition</button>
+          <button class="exp-tab" type="button" role="tab" aria-selected="false" data-exp-tab="sleep">Wellness &amp; Sleep</button>
+          <button class="exp-tab" type="button" role="tab" aria-selected="false" data-exp-tab="planner">Planner &amp; Widgets</button>
+          <button class="exp-tab" type="button" role="tab" aria-selected="false" data-exp-tab="coach">ASTRA AI</button>
+        </div>
+
+        <div class="exp-stage" data-reveal>
+          <!-- Left: Contrast Matte-Obsidian Android Phone Mockup -->
+          <div class="phone-frame" aria-label="Interactive Android app screen preview">
+            <div class="phone-screen">
+              <div class="phone-statusbar">
+                <span>ASTRA · OS</span>
+                <span class="phone-camera" aria-hidden="true"></span>
+                <span>OFFLINE OK</span>
+              </div>
+
+              <!-- View 1: Workouts & PRs -->
+              <div class="phone-view is-active" data-exp-view="workouts">
+                <div class="ui-card">
+                  <div class="ui-card-head">
+                    <span class="ui-kicker">LIVE SESSION · LOWER POWER</span>
+                    <span class="ui-pill">NEW 1RM PR</span>
+                  </div>
+                  <div class="ui-big-num" style="margin-top: 0.625rem;">140 <span style="font-size: 1rem; color: #A1A1AA;">kg</span></div>
+                  <p class="ui-sub">Barbell Back Squat · Est. 1RM 162.5 kg</p>
+                </div>
+
+                <ul class="ui-rows">
+                  <li><span>Set 1 · 120 kg × 5</span><strong>WARM</strong></li>
+                  <li><span>Set 2 · 135 kg × 5</span><strong>RPE 8</strong></li>
+                  <li><span>Set 3 · 140 kg × 5</span><strong>+5 KG PR</strong></li>
+                </ul>
+
+                <div class="ui-card">
+                  <div class="ui-card-head">
+                    <span class="ui-kicker">REST TIMER</span>
+                    <span class="ui-pill ui-pill--outline">01:45</span>
+                  </div>
+                  <p class="ui-sub">800+ exercise library · Auto weight &amp; volume PRs</p>
+                </div>
+              </div>
+
+              <!-- View 2: Nutrition -->
+              <div class="phone-view" data-exp-view="nutrition">
+                <div class="ui-card">
+                  <div class="ui-card-head">
+                    <span class="ui-kicker">DAILY INTAKE</span>
+                    <span class="ui-pill ui-pill--outline">BARCODE</span>
+                  </div>
+                  <div class="ui-big-num" style="margin-top: 0.625rem;">2,340 <span style="font-size: 0.875rem; color: #A1A1AA;">/ 2,600 kcal</span></div>
+                  <p class="ui-sub">USDA FoodData Central + Open Food Facts</p>
+                </div>
+
+                <div class="macro-rings">
+                  <div class="macro-ring-item">
+                    <svg class="ring-svg" viewBox="0 0 44 44" aria-hidden="true">
+                      <circle cx="22" cy="22" r="17" fill="none" stroke="#1E1E24" stroke-width="4"></circle>
+                      <circle cx="22" cy="22" r="17" fill="none" stroke="#3B82F6" stroke-width="4" stroke-dasharray="106.8" stroke-dashoffset="10" stroke-linecap="round" transform="rotate(-90 22 22)"></circle>
+                    </svg>
+                    <span class="macro-ring-val">172g</span>
+                    <span class="macro-ring-label">Protein</span>
+                  </div>
+                  <div class="macro-ring-item">
+                    <svg class="ring-svg" viewBox="0 0 44 44" aria-hidden="true">
+                      <circle cx="22" cy="22" r="17" fill="none" stroke="#1E1E24" stroke-width="4"></circle>
+                      <circle cx="22" cy="22" r="17" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="106.8" stroke-dashoffset="24" stroke-linecap="round" transform="rotate(-90 22 22)"></circle>
+                    </svg>
+                    <span class="macro-ring-val">240g</span>
+                    <span class="macro-ring-label">Carbs</span>
+                  </div>
+                  <div class="macro-ring-item">
+                    <svg class="ring-svg" viewBox="0 0 44 44" aria-hidden="true">
+                      <circle cx="22" cy="22" r="17" fill="none" stroke="#1E1E24" stroke-width="4"></circle>
+                      <circle cx="22" cy="22" r="17" fill="none" stroke="#10B981" stroke-width="4" stroke-dasharray="106.8" stroke-dashoffset="32" stroke-linecap="round" transform="rotate(-90 22 22)"></circle>
+                    </svg>
+                    <span class="macro-ring-val">68g</span>
+                    <span class="macro-ring-label">Fats</span>
+                  </div>
+                </div>
+
+                <ul class="ui-rows">
+                  <li><span>Hydration Progress</span><strong>2.4 / 3.0 L</strong></li>
+                  <li><span>Custom Recipe: Oats Bowl</span><strong>520 kcal</strong></li>
+                </ul>
+              </div>
+
+              <!-- View 3: Wellness & Sleep -->
+              <div class="phone-view" data-exp-view="sleep">
+                <div class="ui-card">
+                  <div class="ui-card-head">
+                    <span class="ui-kicker">MORNING READINESS</span>
+                    <span class="ui-pill ui-pill--emerald">ON-DEVICE</span>
+                  </div>
+                  <div class="ui-big-num" style="margin-top: 0.625rem;">84 <span style="font-size: 0.875rem; color: #A1A1AA;">/ 100</span></div>
+                  <p class="ui-sub">Overnight idle inference: 7h 42m (23:14 – 06:56)</p>
+                </div>
+
+                <div class="ui-card">
+                  <div class="ui-card-head">
+                    <span class="ui-kicker">FORGIVING CONSISTENCY</span>
+                    <span class="ui-pill ui-pill--outline">14-DAY</span>
+                  </div>
+                  <div class="streak-dots" aria-hidden="true">
+                    <span class="streak-dot is-active"></span>
+                    <span class="streak-dot is-active"></span>
+                    <span class="streak-dot is-active"></span>
+                    <span class="streak-dot is-soft"></span>
+                    <span class="streak-dot is-active"></span>
+                    <span class="streak-dot is-active"></span>
+                    <span class="streak-dot is-active"></span>
+                  </div>
+                </div>
+
+                <ul class="ui-rows">
+                  <li><span>Mood Check-In</span><strong>LOCKED IN</strong></li>
+                  <li><span>Stress Load</span><strong>LOW · 2/5</strong></li>
+                </ul>
+              </div>
+
+              <!-- View 4: Planner & Widgets -->
+              <div class="phone-view" data-exp-view="planner">
+                <div class="widget-grid-2x2">
+                  <div class="widget-tile">
+                    <span class="ui-kicker">READINESS</span>
+                    <span class="widget-tile-val">84%</span>
+                  </div>
+                  <div class="widget-tile">
+                    <span class="ui-kicker">PROTEIN LEFT</span>
+                    <span class="widget-tile-val">28g</span>
+                  </div>
+                  <div class="widget-tile">
+                    <span class="ui-kicker">NEXT SESSION</span>
+                    <span class="widget-tile-val">PULL A</span>
+                  </div>
+                  <div class="widget-tile">
+                    <span class="ui-kicker">TASKS DONE</span>
+                    <span class="widget-tile-val">4 / 5</span>
+                  </div>
+                </div>
+
+                <ul class="ui-rows">
+                  <li><span>07:30 · Upper Pull Session</span><strong>DONE</strong></li>
+                  <li><span>13:00 · Post-Workout Fuel</span><strong>LOGGED</strong></li>
+                  <li><span>22:15 · Wind-Down Protocol</span><strong>QUEUED</strong></li>
+                </ul>
+              </div>
+
+              <!-- View 5: ASTRA AI -->
+              <div class="phone-view" data-exp-view="coach">
+                <div class="ui-card">
+                  <div class="ui-card-head">
+                    <span style="display: inline-flex; align-items: center; gap: 0.4375rem; color: #FFFFFF;">
+                      <svg width="16" height="16" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+                        <path d="M120.0,31.4 L202.3,161.3 L150.0,142.6 L120.0,92.6 L90.0,142.6 L37.7,161.3 Z" fill="currentColor"/>
+                        <path d="M120.0,120.4 L132.0,151.4 L166.5,164.4 L132.0,177.4 L120.0,208.6 L108.0,177.4 L73.5,164.4 L108.0,151.4 Z" fill="currentColor"/>
+                      </svg>
+                      <span class="ui-kicker">ASTRA AI COACH</span>
+                    </span>
+                    <span class="ui-pill ui-pill--outline">LOCAL FALLBACK</span>
+                  </div>
+                  <p class="ui-sub" style="color: #D4D4D8; margin-top: 0.625rem;">
+                    Grounded in your 7-day logs: Squat 1RM jumped +5 kg, while sleep averaged 6h 10m over 3 nights.
+                  </p>
+                </div>
+
+                <div class="ai-action-box">
+                  <div class="ui-card-head">
+                    <span class="ui-kicker">PROPOSED 1-TAP ACTION</span>
+                    <span class="ui-pill">ROUTINE</span>
+                  </div>
+                  <p class="ui-sub" style="margin: 0; color: #FFFFFF;">
+                    Swap accessory leg press for tempo pause work &amp; schedule 22:30 wind-down
+                  </p>
+                  <span class="ai-action-btn">Approve &amp; Apply</span>
+                </div>
+
+                <ul class="ui-rows">
+                  <li><span>Provider Mode</span><strong>BYO Gemini / Local</strong></li>
+                  <li><span>Key Vault</span><strong>Keystore AES-256</strong></li>
+                </ul>
+              </div>
+
+              <div class="phone-gesture-bar" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Right: Curated Module Photography + Editorial Breakdown -->
+          <div class="exp-detail-panel">
+            <div class="exp-photo-frame">
+              <img
+                class="exp-photo"
+                data-exp-photo
+                src="/assets/photos/shift-01-strength.jpg"
+                alt="Athlete gripping loaded barbell on dark gym floor"
+                loading="lazy"
+              >
+              <div class="exp-photo-scrim" aria-hidden="true"></div>
+              <div class="exp-photo-caption">
+                <span data-exp-photo-tag>STRENGTH · PR ENGINE</span>
+                <span data-exp-photo-label>800+ EXERCISES · AUTO 1RM DETECTION</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="exp-copy-block is-active" data-exp-copy="workouts">
+                <h3 class="exp-copy-title">ZERO-LAG WORKOUT &amp; PR ENGINE</h3>
+                <p class="exp-copy-desc">
+                  Log sets, reps, and RPE offline in any gym without waiting on network spinners. ASTRA detects new weight, estimated 1RM, and session volume PRs automatically while running an integrated rest timer and on-device media controls.
+                </p>
+                <ul class="exp-bullets">
+                  <li>800+ Exercise Library</li>
+                  <li>Weight / 1RM / Volume PRs</li>
+                  <li>Custom Routines &amp; Rest Timer</li>
+                </ul>
+              </div>
+
+              <div class="exp-copy-block" data-exp-copy="nutrition">
+                <h3 class="exp-copy-title">BARCODE-FAST MACRO PRECISION</h3>
+                <p class="exp-copy-desc">
+                  Search USDA FoodData Central and Open Food Facts, scan packaged barcodes directly with the camera, build reusable custom recipes, and log daily hydration alongside calorie and macro targets.
+                </p>
+                <ul class="exp-bullets">
+                  <li>USDA + Open Food Facts</li>
+                  <li>On-Tap Camera Barcode Scanner</li>
+                  <li>Custom Recipes &amp; Hydration</li>
+                </ul>
+              </div>
+
+              <div class="exp-copy-block" data-exp-copy="sleep">
+                <h3 class="exp-copy-title">ON-DEVICE AUTO-SLEEP &amp; READINESS</h3>
+                <p class="exp-copy-desc">
+                  Optional overnight usage-window inference estimates sleep locally on your device without uploading raw app usage. Pair sleep with mood and stress check-ins for a daily readiness score and forgiving habit streaks.
+                </p>
+                <ul class="exp-bullets">
+                  <li>Strictly On-Device Inference</li>
+                  <li>Daily Readiness Score</li>
+                  <li>Forgiving Habit Streaks</li>
+                </ul>
+              </div>
+
+              <div class="exp-copy-block" data-exp-copy="planner">
+                <h3 class="exp-copy-title">DAILY PLANNER &amp; NATIVE WIDGETS</h3>
+                <p class="exp-copy-desc">
+                  Keep tasks, calendar blocks, and productivity insights right beside your training load. Pin 4 native Android home-screen widgets for immediate visibility into macros, workouts, tasks, and readiness.
+                </p>
+                <ul class="exp-bullets">
+                  <li>Tasks &amp; Calendar</li>
+                  <li>Productivity Insights</li>
+                  <li>4 Native Android Widgets</li>
+                </ul>
+              </div>
+
+              <div class="exp-copy-block" data-exp-copy="coach">
+                <h3 class="exp-copy-title">GROUNDED AI WITH 1-TAP ACTIONS</h3>
+                <p class="exp-copy-desc">
+                  ASTRA AI Coach reads your real training, nutrition, sleep, and planner logs—never generic templates. Approve structured 1-tap proposals, supply your own encrypted Gemini key or self-hosted server, or stay 100% offline with local fallback coaching.
+                </p>
+                <ul class="exp-bullets">
+                  <li>1-Tap Approved App Actions</li>
+                  <li>Keystore AES-256-GCM Vault</li>
+                  <li>Offline Local Fallback</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Privacy & Security Bento Section -->
+    <section class="section" aria-labelledby="security-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>PRIVACY &amp; SECURITY ARCHITECTURE</p>
+          <h2 id="security-heading" class="section-title">BUILT PRIVATE BY DEFAULT</h2>
+          <p class="section-lead">
+            Your training, nutrition, and sleep history belongs on your device first—protected by hardware-backed encryption and zero ad networks
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-card--contrast bento-span-3 spotlight-card" data-spotlight data-reveal>
+            <div>
+              <div class="bento-card-top">
+                <span class="bento-index">01</span>
+                <span class="bento-badge">STORAGE</span>
+              </div>
+              <h3 class="bento-title">OFFLINE-FIRST ROOM STORAGE</h3>
+              <p class="bento-desc">
+                Every workout, meal, habit, and task writes directly to local Android Room storage with <code>allowBackup</code> disabled so logging works with zero signal and cannot be extracted via unencrypted system backups.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-3 spotlight-card" data-spotlight data-reveal>
+            <div>
+              <div class="bento-card-top">
+                <span class="bento-index">02</span>
+                <span class="bento-badge bento-badge--emerald">100% LOCAL</span>
+              </div>
+              <h3 class="bento-title">GUEST MODE (100% LOCAL)</h3>
+              <p class="bento-desc">
+                Use ASTRA without creating an account. In Guest Mode, zero personal or health logs leave your phone, and uninstalling removes all local data immediately.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-2 spotlight-card" data-spotlight data-reveal>
+            <div>
+              <div class="bento-card-top">
+                <span class="bento-index">03</span>
+                <span class="bento-badge">KEYSTORE</span>
+              </div>
+              <h3 class="bento-title">ANDROID KEYSTORE AES-256-GCM</h3>
+              <p class="bento-desc">
+                User-supplied AI API keys are sealed locally with hardware-backed AES-256-GCM encryption on-device.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-2 spotlight-card" data-spotlight data-reveal>
+            <div>
+              <div class="bento-card-top">
+                <span class="bento-index">04</span>
+                <span class="bento-badge">CLOUD SYNC</span>
+              </div>
+              <h3 class="bento-title">PER-USER SUPABASE RLS SYNC</h3>
+              <p class="bento-desc">
+                Optional Google Sign-In enables HTTPS/TLS sync isolated per UID via strict Supabase Row-Level Security policies.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-2 spotlight-card" data-spotlight data-reveal>
+            <div>
+              <div class="bento-card-top">
+                <span class="bento-index">05</span>
+                <span class="bento-badge">ON-DEVICE</span>
+              </div>
+              <h3 class="bento-title">ON-DEVICE USAGE &amp; MUSIC</h3>
+              <p class="bento-desc">
+                <code>PACKAGE_USAGE_STATS</code> sleep inference and <code>BIND_NOTIFICATION_LISTENER_SERVICE</code> media controls run strictly on-device.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--contrast bento-span-3 spotlight-card" data-spotlight data-reveal>
+            <div>
+              <div class="bento-card-top">
+                <span class="bento-index">06</span>
+                <span class="bento-badge">ACCOUNT CONTROL</span>
+              </div>
+              <h3 class="bento-title">INSTANT IN-APP ACCOUNT DELETION</h3>
+              <p class="bento-desc">
+                Export JSON/CSV archives anytime or permanently wipe your Supabase Auth account, vault records, photos, and local database from Settings or via our web deletion portal.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-3 spotlight-card" data-spotlight data-reveal>
+            <div>
+              <div class="bento-card-top">
+                <span class="bento-index">07</span>
+                <span class="bento-badge bento-badge--emerald">ZERO TRACKING</span>
+              </div>
+              <h3 class="bento-title">ZERO ADS &amp; ZERO DATA SELLING</h3>
+              <p class="bento-desc">
+                No ad SDKs, no behavioral profiling, and no third-party health data brokering. Your performance telemetry stays yours.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="arch-cta-strip" data-reveal>
+          <p class="arch-cta-copy">
+            Review full Google Play Data Safety disclosures, permission boundaries, and deletion instructions.
+          </p>
+          <div class="arch-cta-links">
+            <a class="btn btn--secondary btn--sm" href="/privacy">Privacy Policy</a>
+            <a class="btn btn--secondary btn--sm" href="/delete-account">Delete Account</a>
+            <a class="btn btn--secondary btn--sm" href="/terms">Terms of Use</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="/" aria-label="ASTRA Home">
+            <svg class="brand-mark" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+              <path d="M120.0,31.4 L202.3,161.3 L150.0,142.6 L120.0,92.6 L90.0,142.6 L37.7,161.3 Z" fill="currentColor"/>
+              <path d="M120.0,120.4 L132.0,151.4 L166.5,164.4 L132.0,177.4 L120.0,208.6 L108.0,177.4 L73.5,164.4 L108.0,151.4 Z" fill="currentColor"/>
+            </svg>
+            <svg class="brand-wordmark-svg brand-wordmark-svg--sm" viewBox="0 0 525 100" fill="none" role="img" aria-label="ASTRA">
+              <path d="M59.5,0.5 L118.5,98.8 L82.0,98.8 L59.5,60.0 L37.5,98.8 L0.5,98.8 Z" fill="currentColor"/>
+              <path d="M196.7,12.1 L187.0,36.8 C175.0,30.2 163.0,27.7 154.0,27.7 C147.8,27.7 146.5,29.5 146.5,31.8 C146.5,34.4 149.2,35.6 160.5,37.8 C181.5,41.8 204.0,47.5 204.0,68.8 C204.0,88.0 187.5,99.5 159.5,99.5 C142.0,99.5 126.5,94.8 112.5,86.8 L126.8,64.2 C138.8,71.2 149.5,75.4 160.5,75.4 C168.5,75.4 171.8,73.5 171.8,70.5 C171.8,67.8 168.5,66.2 155.5,63.8 C134.5,59.8 114.4,52.8 114.4,32.5 C114.4,13.5 132.5,3.0 160.0,3.0 C175.5,3.0 188.5,6.8 196.7,12.1 Z" fill="currentColor"/>
+              <path d="M206.6,4.8 L301.2,4.8 L301.2,30.7 L270.1,30.7 L270.1,98.8 L237.8,98.8 L237.8,30.7 L206.6,30.7 Z" fill="currentColor"/>
+              <path fill-rule="evenodd" d="M310.6,4.8 L372.5,4.8 C394.5,4.8 405.8,16.8 405.8,35.5 C405.8,50.8 397.8,62.0 383.2,66.5 L406.0,98.8 L369.2,98.8 L349.6,70.5 L342.2,70.5 L342.2,98.8 L310.6,98.8 Z M342.2,30.7 L342.2,46.3 L367.0,46.3 C371.8,46.3 374.4,43.0 374.4,38.5 C374.4,34.0 371.8,30.7 367.0,30.7 Z" fill="currentColor"/>
+              <path d="M465.8,0.5 L524.5,98.8 L488.0,98.8 L465.8,60.0 L443.5,98.8 L406.8,98.8 Z" fill="currentColor"/>
+            </svg>
+          </a>
+          <p class="footer-disclaimer">
+            Non-medical wellness disclaimer: ASTRA (<code>com.astra.app</code>) is a general fitness, nutrition, and personal productivity tool. It is not a medical device and does not provide medical advice, diagnosis, or treatment. Consult a qualified healthcare professional before starting new training or nutrition programs.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Legal &amp; Safety</h2>
+          <ul class="footer-links">
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/delete-account">Delete Account</a></li>
+            <li><a href="/terms">Terms of Use</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Support</h2>
+          <ul class="footer-links">
+            <li>
+              <a
+                href="#"
+                data-support-email
+                data-email-text
+              >Support Email</a>
+            </li>
+            <li><a href="#the-shift">The Shift</a></li>
+            <li><a href="/delete-account#online-request">Data Deletion Request</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span><span data-app-name>ASTRA</span> · Android Package <code data-package-name>com.astra.app</code></span>
+        <span>Offline-first personal performance</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/site-config.js" defer></script>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>
